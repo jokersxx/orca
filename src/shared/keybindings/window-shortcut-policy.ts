@@ -32,6 +32,7 @@ export type WindowShortcutAction =
   | { type: 'toggleFloatingTerminal' }
   | { type: 'toggleLeftSidebar' }
   | { type: 'toggleRightSidebar' }
+  | { type: 'toggleRightSidebarTerminal' }
   | { type: 'toggleQuickOpen' }
   | { type: 'toggleQuickCommandsMenu' }
   | { type: 'openNewWorkspace' }
@@ -201,6 +202,10 @@ export function resolveWindowShortcutAction(
     return { type: 'forceReload' }
   }
 
+  if (keybindingMatchesAction('sidebar.terminal.toggle', input, platform, keybindings, options)) {
+    return { type: 'toggleRightSidebarTerminal' }
+  }
+
   if (keybindingMatchesAction('worktree.palette', input, platform, keybindings, options)) {
     return { type: 'toggleWorktreePalette' }
   }
@@ -293,6 +298,8 @@ export function getWindowShortcutActionId(action: WindowShortcutAction): Keybind
       return 'sidebar.left.toggle'
     case 'toggleRightSidebar':
       return 'sidebar.right.toggle'
+    case 'toggleRightSidebarTerminal':
+      return 'sidebar.terminal.toggle'
     case 'toggleQuickOpen':
       return 'worktree.quickOpen'
     case 'toggleQuickCommandsMenu':

@@ -205,6 +205,15 @@ export const KEYBINDING_DEFINITION_CORE_1: readonly KeybindingDefinition[] = [
     defaultBindings: platformBindings(['Mod+L'])
   },
   {
+    id: 'sidebar.terminal.toggle',
+    title: 'Toggle Sidebar Terminal',
+    group: 'Global',
+    scope: 'global',
+    allowInTerminal: true,
+    searchKeywords: ['shortcut', 'sidebar', 'terminal', 'shell', 'console'],
+    defaultBindings: platformBindings(['Mod+J'])
+  },
+  {
     id: 'sidebar.explorer.toggle',
     title: 'Show Explorer',
     group: 'Global',

@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { FolderPlus, Plus } from 'lucide-react'
+import { FolderPlus, GitBranch, MessagesSquare, Plus } from 'lucide-react'
 import { useAppStore } from '@/store'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
@@ -16,6 +16,10 @@ import { AddProjectMenu } from '../project-admission/menu/AddProjectMenu'
 import SidebarWorkspaceOptionsMenu from '../worktree-list/controls/SidebarWorkspaceOptionsMenu'
 import { SIDEBAR_HEADER_REVEAL_ON_HOVER_CLASS } from '../sidebar-header-reveal'
 import { appStoreActions } from '@/store/actions'
+import {
+  toggleClaudeSidebarMode,
+  useClaudeSidebarMode
+} from '../claude-projects-sidebar/claude-sidebar-mode'
 
 function AddProjectButton({
   preserveWorkspaceBoardOpen,
@@ -127,6 +131,7 @@ export function SidebarHeaderActions({
   activityBell?: React.ReactNode
 }): React.JSX.Element {
   const hideAddProject = projectScoped || windowScoped
+  const claudeSidebarMode = useClaudeSidebarMode() && !hideAddProject
   const openMenusRef = useRef({ options: false, addProject: false })
   const [optionsOpen, setOptionsOpen] = useState(false)
   const [addProjectOpen, setAddProjectOpen] = useState(false)
@@ -162,7 +167,7 @@ export function SidebarHeaderActions({
               )
         }
       >
-        {agentsViewActive ? null : (
+        {agentsViewActive || claudeSidebarMode ? null : (
           <SidebarWorkspaceOptionsMenu
             preserveWorkspaceBoardOpen
             onMenuOpenChange={(open) => updateMenuOpen('options', open)}
@@ -171,12 +176,37 @@ export function SidebarHeaderActions({
       </div>
       {inboxShowing ? null : (
         <>
+          {hideAddProject || agentsViewActive ? null : (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  type="button"
+                  className="text-muted-foreground"
+                  aria-label={
+                    claudeSidebarMode ? 'Switch to Worktrees view' : 'Switch to Projects & Chats view'
+                  }
+                  onClick={toggleClaudeSidebarMode}
+                >
+                  {claudeSidebarMode ? (
+                    <GitBranch className="size-3.5" strokeWidth={2} />
+                  ) : (
+                    <MessagesSquare className="size-3.5" strokeWidth={2} />
+                  )}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom" sideOffset={6}>
+                {claudeSidebarMode ? 'Switch to Worktrees view' : 'Switch to Projects & Chats view'}
+              </TooltipContent>
+            </Tooltip>
+          )}
           {/* The activity view lists agents, not projects. */}
           {hideAddProject || agentsViewActive ? null : (
             <div
               className={cn(
                 'flex shrink-0 items-center',
-                SIDEBAR_HEADER_REVEAL_ON_HOVER_CLASS,
+                !claudeSidebarMode && SIDEBAR_HEADER_REVEAL_ON_HOVER_CLASS,
                 addProjectOpen && 'can-hover:opacity-100'
               )}
             >
@@ -187,11 +217,13 @@ export function SidebarHeaderActions({
             </div>
           )}
           {activityBell}
-          <NewWorkspaceButton
-            preserveWorkspaceBoardOpen
-            projectScoped={projectScoped}
-            windowScoped={windowScoped}
-          />
+          {claudeSidebarMode ? null : (
+            <NewWorkspaceButton
+              preserveWorkspaceBoardOpen
+              projectScoped={projectScoped}
+              windowScoped={windowScoped}
+            />
+          )}
         </>
       )}
     </div>

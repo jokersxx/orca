@@ -54,9 +54,9 @@ export const LEGACY_TAB_SWITCH_BINDINGS: Readonly<Partial<Record<KeybindingActio
   'tab.previousAllTypes': ['Mod+Alt+BracketLeft']
 }
 
-export function getLegacySearchBindings(platform: NodeJS.Platform): KeybindingOverrides {
+export function getLegacySearchBindings(_platform: NodeJS.Platform): KeybindingOverrides {
   return {
-    'worktree.palette': [platform === 'darwin' ? 'Mod+J' : 'Mod+Shift+J'],
+    'worktree.palette': ['Mod+Shift+K'],
     'terminal.clear': ['Mod+K']
   }
 }

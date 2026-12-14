@@ -34,6 +34,9 @@ export function sendResolvedWindowShortcutAction(
         mainWindow.webContents.send('ui:toggleRightSidebar')
       }
       return
+    case 'toggleRightSidebarTerminal':
+      mainWindow.webContents.send('ui:toggleRightSidebarTerminal')
+      return
     case 'toggleWorktreePalette':
       mainWindow.webContents.send('ui:toggleWorktreePalette')
       return

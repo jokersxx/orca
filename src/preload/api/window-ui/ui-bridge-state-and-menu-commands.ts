@@ -119,6 +119,11 @@ export const uiStateAndMenuCommandsApi = {
     ipcRenderer.on('ui:toggleRightSidebar', listener)
     return () => ipcRenderer.removeListener('ui:toggleRightSidebar', listener)
   },
+  onToggleRightSidebarTerminal: (callback: () => void): (() => void) => {
+    const listener = (_event: Electron.IpcRendererEvent) => callback()
+    ipcRenderer.on('ui:toggleRightSidebarTerminal', listener)
+    return () => ipcRenderer.removeListener('ui:toggleRightSidebarTerminal', listener)
+  },
   onToggleWorktreePalette: (callback: (options?: { openOnly?: boolean }) => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, options?: { openOnly?: boolean }) =>
       callback(options)

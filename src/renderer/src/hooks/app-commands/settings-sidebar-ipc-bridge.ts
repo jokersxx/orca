@@ -205,6 +205,30 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
     })
   )
 
+  if (window.api.ui.onToggleRightSidebarTerminal) {
+    unsubs.push(
+      window.api.ui.onToggleRightSidebarTerminal(() => {
+        const store = useAppStore.getState()
+        if (!canShowRightSidebarForView(store.activeView)) {
+          store.setActiveView('terminal')
+        }
+        runBuiltInOrReplacement('sidebar.terminal.toggle', () => {
+          const current = useAppStore.getState()
+          const isTerminalShown =
+            current.rightSidebarOpen &&
+            (current.rightSidebarEffectiveTab === 'terminal' ||
+              current.rightSidebarTab === 'terminal')
+          if (isTerminalShown) {
+            current.setRightSidebarOpen(false)
+          } else {
+            current.setRightSidebarTab('terminal')
+            current.setRightSidebarOpen(true)
+          }
+        })
+      })
+    )
+  }
+
   unsubs.push(
     window.api.ui.onToggleWorktreePalette((options) => {
       const store = useAppStore.getState()

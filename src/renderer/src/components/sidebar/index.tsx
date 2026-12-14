@@ -62,6 +62,8 @@ import { setWorkspaceListRegionPresent } from '@/components/app-rail/workspace-l
 import { SidebarModalHost } from './SidebarModalHost'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import { appStoreActions } from '@/store/actions'
+import { ClaudeProjectsSidebar } from './claude-projects-sidebar/ClaudeProjectsSidebar'
+import { useClaudeSidebarMode } from './claude-projects-sidebar/claude-sidebar-mode'
 
 const SidebarBotsSection = lazyWithRetry(() =>
   import('@/components/bots/SidebarBotsSection').then((module) => ({
@@ -106,6 +108,7 @@ function Sidebar({
   const sidebarBody = useAppStore((s) =>
     setScoped ? 'workspaces' : (s.sidebarBody ?? 'workspaces')
   )
+  const claudeSidebarMode = useClaudeSidebarMode() && !setScoped
   const showAgentDashboard = !setScoped && settings?.experimentalAgentDashboardPopout === true
   // Frozen per profile at first load: new profiles get no Workspace board entry point at all.
   const workspaceBoardAvailable = isWorkspaceBoardAvailable(settings)
@@ -282,25 +285,29 @@ function Sidebar({
               <LocalGitToolchainScanBanner />
               <WslSidebarAskSlot />
               <StartupWorktreeRefreshStatus />
-              <WorktreeCardsIntroNotice />
+              {claudeSidebarMode ? null : <WorktreeCardsIntroNotice />}
             </>
           )}
           <SidebarProjectsListSlot botsShown={botsShown} collapsed={projectsCollapsed}>
-            <WorktreeList
-              scrollOffsetRef={worktreeScrollOffsetRef}
-              scrollAnchorRef={worktreeScrollAnchorRef}
-              workspaceBoardOpen={workspaceBoardOpen}
-              onWorktreeCardClick={closeWorkspaceBoard}
-              // Omitted callbacks fall back to the no-op that turns the drag-to-board preview off.
-              {...(workspaceBoardAvailable
-                ? {
-                    onWorkspaceBoardDragPreviewStart: previewWorkspaceBoardFromDrag,
-                    onWorkspaceBoardDragPreviewCommit: solidifyWorkspaceBoardFromDrag,
-                    onWorkspaceBoardDragPreviewCancel: cancelWorkspaceBoardDragPreview
-                  }
-                : {})}
-              projectsCollapseTarget={projectsCollapseTarget}
-            />
+            {claudeSidebarMode ? (
+              <ClaudeProjectsSidebar onChatSelected={closeWorkspaceBoard} />
+            ) : (
+              <WorktreeList
+                scrollOffsetRef={worktreeScrollOffsetRef}
+                scrollAnchorRef={worktreeScrollAnchorRef}
+                workspaceBoardOpen={workspaceBoardOpen}
+                onWorktreeCardClick={closeWorkspaceBoard}
+                // Omitted callbacks fall back to the no-op that turns the drag-to-board preview off.
+                {...(workspaceBoardAvailable
+                  ? {
+                      onWorkspaceBoardDragPreviewStart: previewWorkspaceBoardFromDrag,
+                      onWorkspaceBoardDragPreviewCommit: solidifyWorkspaceBoardFromDrag,
+                      onWorkspaceBoardDragPreviewCancel: cancelWorkspaceBoardDragPreview
+                    }
+                  : {})}
+                projectsCollapseTarget={projectsCollapseTarget}
+              />
+            )}
           </SidebarProjectsListSlot>
           {projectsCollapsed || projectScoped ? null : <WslMovedProjectsSection />}
           {projectsCollapsed || projectScoped ? null : <HiddenProjectsSection />}

@@ -6,6 +6,7 @@ import {
   ListChecks,
   MessagesSquare,
   Plug,
+  TerminalSquare,
   Users,
   Workflow
 } from 'lucide-react'
@@ -16,6 +17,7 @@ import type { ActivityBarItem } from './activity-bar-buttons'
 export function getDefaultRightSidebarActivityItems({
   t,
   explorerShortcut,
+  terminalShortcut,
   sourceControlShortcut,
   checksShortcut,
   portsShortcut,
@@ -27,6 +29,7 @@ export function getDefaultRightSidebarActivityItems({
 }: {
   t: Translate
   explorerShortcut: string
+  terminalShortcut?: string
   sourceControlShortcut: string
   checksShortcut: string
   portsShortcut: string
@@ -47,6 +50,13 @@ export function getDefaultRightSidebarActivityItems({
       shortcut: explorerShortcut === 'Unassigned' ? '' : explorerShortcut,
       onBotPage: true,
       labeledTab: isBot
+    },
+    {
+      id: 'terminal',
+      icon: TerminalSquare,
+      title: 'Terminal',
+      shortcut: !terminalShortcut || terminalShortcut === 'Unassigned' ? '' : terminalShortcut,
+      onBotPage: true
     },
     {
       id: 'bot-activity',

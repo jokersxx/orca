@@ -216,6 +216,8 @@ export function forwardGuestShortcutInput(
   } else if (!page && action?.type === 'toggleRightSidebar') {
     // Why: a browser page keeps Mod+L for its address bar.
     renderer.send('ui:toggleRightSidebar')
+  } else if (action?.type === 'toggleRightSidebarTerminal') {
+    renderer.send('ui:toggleRightSidebarTerminal')
   } else if (action?.type === 'toggleWorktreePalette') {
     renderer.send('ui:toggleWorktreePalette')
   } else if (action?.type === 'toggleQuickOpen') {

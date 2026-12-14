@@ -290,6 +290,26 @@ export function createAppCommandHandlers(
           : false
     ],
     [
+      'sidebar.terminal.toggle',
+      () =>
+        claim('sidebar.terminal.toggle', () => {
+          const current = useAppStore.getState()
+          if (!rightSidebarVisibility.canShowRightSidebarForView(current.activeView)) {
+            current.setActiveView('terminal')
+          }
+          const isTerminalShown =
+            current.rightSidebarOpen &&
+            (current.rightSidebarEffectiveTab === 'terminal' ||
+              current.rightSidebarTab === 'terminal')
+          if (isTerminalShown) {
+            actions.setRightSidebarOpen(false)
+          } else {
+            actions.setRightSidebarTab('terminal')
+            actions.setRightSidebarOpen(true)
+          }
+        })
+    ],
+    [
       'sidebar.explorer.toggle',
       () =>
         rightSidebarRevealable

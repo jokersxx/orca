@@ -86,10 +86,10 @@ describe('floating workspace shortcut gating', () => {
 
   it('keeps inherited defaults when only an inactive override competes for their chord', () => {
     const inherited = getLegacySearchBindings('darwin')
-    const file: KeybindingOverrides = { 'floatingTerminal.toggle': ['Mod+J'] }
+    const file: KeybindingOverrides = { 'floatingTerminal.toggle': ['Mod+Shift+K'] }
     expect(
       resolveKeybindingOverrides('darwin', file, inherited, INACTIVE)['worktree.palette']
-    ).toEqual(['Mod+J'])
+    ).toEqual(['Mod+Shift+K'])
     expect(resolveKeybindingOverrides('darwin', file, inherited)['worktree.palette']).toEqual([])
   })
 

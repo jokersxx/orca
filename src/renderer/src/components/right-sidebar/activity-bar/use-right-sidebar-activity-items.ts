@@ -57,6 +57,7 @@ export function useRightSidebarActivityItems({
   const t = useTranslate()
   const languageRevision = useUiLanguageRevision()
   const explorerShortcut = useShortcutLabel('sidebar.explorer.toggle')
+  const terminalShortcut = useShortcutLabel('sidebar.terminal.toggle')
   const sourceControlShortcut = useShortcutLabel('sidebar.sourceControl.toggle')
   const checksShortcut = useShortcutLabel('sidebar.checks.toggle')
   const portsShortcut = useShortcutLabel('sidebar.ports.toggle')
@@ -127,6 +128,7 @@ export function useRightSidebarActivityItems({
     const builtInItems = getDefaultRightSidebarActivityItems({
       t,
       explorerShortcut,
+      terminalShortcut,
       sourceControlShortcut,
       checksShortcut,
       portsShortcut,

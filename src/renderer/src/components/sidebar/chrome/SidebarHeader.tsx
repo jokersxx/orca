@@ -13,6 +13,7 @@ import { cn } from '@/lib/class-names'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { appStoreActions } from '@/store/actions'
+import { useClaudeSidebarMode } from '../claude-projects-sidebar/claude-sidebar-mode'
 
 const LazyAgentsSidebarIntroPopoverContent = lazyWithRetry(
   () =>
@@ -67,6 +68,7 @@ const SidebarHeader = React.memo(function SidebarHeader({
     scopedWindow ? 'workspaces' : (s.sidebarBody ?? 'workspaces')
   )
   const groupBy = useAppStore((s) => s.groupBy)
+  const claudeSidebarMode = useClaudeSidebarMode() && !scopedWindow
   const setSidebarBody = appStoreActions.setSidebarBody
   const updateSettings = appStoreActions.updateSettings
   const agentsViewActive = sidebarBody === 'agents'
@@ -91,7 +93,7 @@ const SidebarHeader = React.memo(function SidebarHeader({
   const inboxShowing = !scopedWindow && activityInbox && agentsViewActive
   const sidebarTitle = inboxShowing
     ? t('appRail.activity', 'Activity')
-    : groupBy === 'repo'
+    : claudeSidebarMode || groupBy === 'repo'
       ? t('dashboard.sidebar.projects', 'Projects')
       : t('dashboard.sidebar.workspaces', 'Workspaces')
   const activityLabel = t(
